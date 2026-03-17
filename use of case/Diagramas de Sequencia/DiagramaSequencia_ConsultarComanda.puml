@@ -1,0 +1,20 @@
+@startuml
+actor Transportista as Foo1
+boundary Plataforma as Foo2
+entity BaseDeDades as Foo3
+entity Comanda as Foo4
+
+Foo1 -> Foo2 : Iniciar sessió
+Foo2 -> Foo3 : Verificar credencials
+Foo3 -> Foo2 : Credencials verificades
+
+Foo1 -> Foo2 : Consultar comandes pendents
+Foo2 -> Foo3 : Obtenir comandes pendents
+Foo3 -> Foo2 : Llista de comandes pendents
+
+Foo2 -> Foo1 : Mostrar llista de comandes pendents
+Foo1 -> Foo2 : Seleccionar comanda
+Foo2 -> Foo3 : Obtenir detalls de la comanda
+Foo3 -> Foo2 : Detalls de la comanda
+Foo2 -> Foo1 : Mostrar detalls de la comanda
+@enduml

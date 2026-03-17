@@ -1,0 +1,27 @@
+@startuml
+actor Transportista as Foo1
+boundary Plataforma as Foo2
+entity Botiga as Foo3
+entity Client as Foo4
+entity Comanda as Foo5
+entity BaseDeDades as Foo6
+
+Foo1 -> Foo3 : Recull la comanda
+Foo3 -> Foo2 : Actualitza estat comanda a "En preparació"
+Foo2 -> Foo5 : Actualitza estat comanda
+
+Foo1 -> Foo4 : Lliura la comanda
+Foo4 -> Foo1 : Confirma recepció de la comanda
+
+Foo1 -> Foo2 : Marca comanda com a lliurada
+Foo2 -> Foo5 : Actualitza estat comanda a "Lliurada"
+Foo5 -> Foo6 : Desa estat comanda a la base de dades
+
+alt Recepció de la comanda fallida
+Foo4 -> Foo1 : Notifica problema amb la comanda
+Foo1 -> Foo3 : Retorna la comanda a la botiga
+Foo3 -> Foo2 : Actualitza estat comanda a "Retornada"
+Foo2 -> Foo5 : Actualitza estat comanda a "Retornada"
+Foo5 -> Foo6 : Desa estat comanda a la base de dades
+end
+@enduml

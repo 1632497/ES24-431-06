@@ -1,0 +1,22 @@
+@startuml
+actor Client as Foo1
+boundary Interficie_comanda as Foo2
+control Gestor_comanda as Foo3
+entity Comanda as Foo4
+entity Botiga as Foo5
+entity Mapa as Foo6
+
+Foo1 -> Foo2 : cercarComanda(idComanda)
+Foo2 -> Foo3 : cercarComanda(idComanda)
+Foo3 -> Foo4 : estatComanda(idComanda)
+Foo4 -> Foo5 : actualitzarEstatComanda(idComanda)
+
+Foo5 --> Foo4: return
+Foo4 --> Foo3: return
+group Si estatComanda=="En distribució"
+Foo3 -> Foo6: mostrarMapa(idComanda)
+
+Foo6 --> Foo2: return
+end
+
+@end

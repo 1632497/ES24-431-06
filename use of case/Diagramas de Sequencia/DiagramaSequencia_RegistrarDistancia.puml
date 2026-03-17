@@ -1,0 +1,26 @@
+@startuml
+actor Transportista as Foo1
+boundary Plataforma as Foo2
+control GPS as Foo3
+entity Botiga as Foo4
+entity Client as Foo5
+entity BaseDeDades as Foo6
+
+Foo1 -> Foo2 : Inicia lliurament
+Foo2 -> Foo3 : Activa geolocalització
+Foo3 -> Foo2 : Inicia registre de posició
+
+Foo1 -> Foo4 : Recull la comanda
+Foo1 -> Foo5 : Lliura la comanda
+
+Foo1 -> Foo2 : Marca comanda com a lliurada
+Foo2 -> Foo3 : Finalitza registre de posició
+Foo3 -> Foo2 : Envia distància recorreguda
+
+Foo2 -> Foo6 : Desa distància recorreguda
+
+alt Sistema de geolocalització falla
+Foo1 -> Foo2 : Introduir distància manualment
+Foo2 -> Foo6 : Desa distància manualment introduïda
+end
+@enduml

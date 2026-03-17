@@ -1,0 +1,20 @@
+@startuml
+actor Client as Foo1
+boundary Interficie_comanda as Foo2
+control Gestor_comanda as Foo3
+entity Comanda as Foo4
+entity Producte as Foo5
+entity Botiga as Foo6
+entity Publicitat as Foo7
+
+Foo1 -> Foo2 : AfegirProducte
+Foo2 -> Foo3 : CercarProducte(nom_producte)
+Foo3 -> Foo4: CercarProducte(nom_producte)
+Foo4 -> Foo5: ConsultarStock(nom_producte)
+Foo5 -> Foo6: DemanarProducte(nom_producte)
+Foo5 --> Foo4: return
+
+Foo6 -> Foo5: Actualitzar stock(quantitat_producte)
+Foo3 -> Foo7: Mostrar publicitat
+Foo3 --> Foo2: return
+@end

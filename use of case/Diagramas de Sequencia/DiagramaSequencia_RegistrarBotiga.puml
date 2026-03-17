@@ -1,0 +1,17 @@
+@startuml
+actor Botiga as Foo1
+boundary Plataforma as Foo2
+entity BaseDeDades as Foo3
+
+Foo1 -> Foo2 : Proporcionar informació requerida
+Foo2 -> Foo3 : Verificar informació
+Foo3 -> Foo2 : Informació verificada
+
+alt Informació vàlida
+    Foo2 -> Foo3 : Registrar botiga
+    Foo3 -> Foo2 : Confirmació de registre
+    Foo2 -> Foo1 : Botiga registrada amb èxit
+else Informació invàlida
+    Foo2 -> Foo1 : Error en la verificació de la informació
+end
+@enduml

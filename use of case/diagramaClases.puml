@@ -1,0 +1,140 @@
+@startuml
+
+abstract class Usuari {
+    - id: int
+    - nom: string
+    - cognom: string
+    - email: string
+    - telefon: string
+    + login()
+    + logout()
+    + modificarDades()
+    + eliminarCompte()
+}
+
+class InterficiePagament {
+    + OpcionsPagament
+    + PagamentTarjeta
+    + PagamentEfectiu
+}
+
+class Pagament {
+    - IdPagament
+    - Quantitat
+    - Comisió
+    - TipusPagament
+    + VerficacióPagament
+}
+
+class Transportista {
+    - TipusVehicle: string
+    - Horari: string
+    - Capacitat : string
+    - comandasEntregadas: int
+    + recibirComanda()
+    + entregarComanda()
+    + actualitzacióUbicacióGps
+}
+
+class Ruta {
+    - Origen : String
+    - Destí : string
+}
+
+class Botiguer {
+    - direccion: string
+    - formaEntrega: string
+    - pagosRealizados: int
+    + gestionarComanda()
+    + registrarBotiga()
+    + pagarTransportista()
+}
+
+class Client {
+    - direccion: String
+    +getId(): int
+    +getNombre(): String
+    +getEmail(): String
+    +getTelefono(): String
+    +setId(id: int): void
+    +setNombre(nombre: String): void
+    +setEmail(email: String): void
+    +setTelefono(telefono: String): void
+    +realizarPedido(): void
+}
+
+class Botiga {
+    - idBotiga
+    - horario : Date
+    - idProductes : list<Int>
+    - preuProductes : list<Int>
+    - stockProductes : list<Int>
+    +getDireccion(): String
+    +setDireccion(direccion: String): void
+    +realizarPedido(): void
+}
+
+class Comanda {
+    - id: String
+    - usuari: Usuari
+    - botiga: Botiga
+    - productes: List<Producte>
+    - estat: String
+}
+
+class Producte {
+    - nom: String
+    - id: String
+    - preu: float
+    - quantitat: int
+}
+
+class GestorComanda {
+    + EnviarComanda
+    + RecepcióComanda
+    + CanviarEstatComanda
+}
+
+class GestionOfertas {
+    + CrearOfertas
+    + MostrarAnuncions
+}
+
+class GestionRuta {
+    + RebreUbicació
+    + GenerarRuta
+    + RegistrarDistancia
+}
+
+class Oferta {
+    - producte : Producte
+    - Quantitat : int
+    - TipusOferta : string
+    + ActualitzarOferta
+}
+
+
+Usuari <|-- Transportista
+Usuari <|-- Botiguer
+Usuari <|-- Client
+Client -- Pagament
+Client -- Comanda
+
+Pagament -- InterficiePagament
+Pagament -- Botiga
+
+Comanda o-- Producte
+
+Comanda -- Botiga
+GestorComanda -- Botiga
+
+Ruta -- Transportista
+Ruta -- Botiga
+Ruta -- GestionRuta
+Botiga -- Botiguer
+
+Oferta -- GestionOfertas
+Oferta -- Producte
+
+
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+actor Client as Foo1
+boundary Interficie_oferta as Foo2
+control Gestor_oferta as Foo3
+entity Botiga as Foo4
+entity Comanda as Foo5
+entity Metode_pagament as Foo6
+
+
+Foo1 -> Foo2 : Confirmar oferta 
+Foo3 -> Foo2 : Mostar Ofertas 
+Foo3 -> Foo2: Mostrar preu comanda
+Foo1 -> Foo3: Confirmar Comanda
+Foo3 -> Foo6: Seleccionar metode de pagament
+alt Pagament no realizat
+Foo6 -> Foo3: Error_pagament
+end
+
+Foo4 -> Foo5: Actualitzar estat comanda
+Foo5 -> Foo2: Mostrar comprovant de comanda
+
+@end
